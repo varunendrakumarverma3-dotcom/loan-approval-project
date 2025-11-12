@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Loan Predictor</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #1f1c2c, #2c3e50);
+      color: #f1f1f1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255,215,0,0.6);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    form {
+      background: rgba(255,255,255,0.08);
+      padding: 35px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      width: 90%;
+      padding: 12px;
+      margin: 12px 0;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      outline: none;
+    }
+    input:focus {
+      border-color: #ffd700;
+      box-shadow: 0 0 10px rgba(255,215,0,0.6);
+    }
+    button {
+      width: 95%;
+      padding: 12px;
+      background: linear-gradient(135deg,#ffd700,#f5e75b);
+      color:#1f1c2c;
+      border:none;
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+      transition: all 0.3s;
+    }
+    button:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 35px rgba(0,0,0,0.6),0 0 15px rgba(255,215,0,0.7);
+    }
+    p {
+      color:#ccc;
+      margin-top: 15px;
+    }
+    a {
+      color: #ffd700;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .flash {
+      color: red;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h2>Create an Account</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form method="POST" action="{{ url_for('register') }}">
+      <input type="text" name="username" placeholder="Enter Username" required>
+      <input type="email" name="email" placeholder="Enter Email" required>
+      <input type="text" name="phone" placeholder="Enter Phone Number" required>
+      <input type="password" name="password" placeholder="Enter Password" required>
+      <button type="submit">Register</button>
+      <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Maker - Loan System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #1f1c2c, #2c3e50);
+    color: #f1f1f1;
+    margin: 0; padding: 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: #ffd700;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 500px;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+input[type=text], input[type=number], select {
+    width: 100%; padding: 12px; margin: 10px 0; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff;
+}
+
+input[type=submit] {
+    width: 100%; padding: 15px; border:none; border-radius:12px;
+    background: linear-gradient(135deg,#ffd700,#f5e75b);
+    color:#1f1c2c; font-weight:700; cursor:pointer; transition:0.3s; text-transform:uppercase;
+}
+input[type=submit]:hover {
+    transform: translateY(-2px) scale(1.03);
+    background: linear-gradient(135deg,#f5e75b,#ffd700);
+}
+
+.flash {
+    text-align:center; margin-bottom: 10px; font-weight:700;
+    color: #28a745;
+}
+
+.download {
+    display:block; margin-top:15px; text-align:center;
+    color:#ffd700; text-decoration:none; font-weight:700;
+}
+.download:hover { text-decoration:underline; }
+
+.back {
+    display:block; text-align:center; margin-top:20px;
+    color:#ffd700; text-decoration:none; font-weight:600;
+}
+.back:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<h1>Excel Maker - {{ user }}</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="form-card">
+<form method="POST">
+    <input type="text" name="Loan_ID" placeholder="Loan ID" required>
+    <input type="text" name="Gender" placeholder="Gender" required>
+    <input type="text" name="Married" placeholder="Married" required>
+    <input type="text" name="Dependents" placeholder="Dependents" required>
+    <input type="text" name="Education" placeholder="Education" required>
+    <input type="text" name="Self_Employed" placeholder="Self Employed" required>
+    <input type="number" name="ApplicantIncome" placeholder="Applicant Income" required>
+    <input type="number" name="CoapplicantIncome" placeholder="Coapplicant Income" required>
+    <input type="number" name="LoanAmount" placeholder="Loan Amount" required>
+    <input type="number" name="Loan_Amount_Term" placeholder="Loan Amount Term" required>
+    <input type="number" name="Credit_History" placeholder="Credit History" required>
+    <input type="text" name="Property_Area" placeholder="Property Area" required>
+    <input type="text" name="Loan_Status" placeholder="Loan Status" required>
+    <input type="submit" value="Add to Excel">
+</form>
+<a class="download" href="{{ url_for('download_excel') }}">Download My Excel</a>
+<a class="back" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+</body>
+</html>
